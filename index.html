@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scratch Card Gift</title>
+  <h1> SCRATCH IT HARD BABY 💦💦💦💦</h1>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      background: #f8f8f8;
+      margin: 0;
+    }
+    .gift-box {
+      position: relative;
+      width: 600px;
+      height: 1000px;
+      text-align: center;
+      border-radius: 12px;
+      overflow: auto;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+      background: #fff;
+      padding: 0;
+    }
+    .gift-content {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 20px 30px;
+      box-sizing: border-box;
+      text-align: center;
+      /* CHANGE: allow scrolling if content overflows */
+      overflow-y: auto;
+      overflow-x: hidden;
+      z-index: 1;
+      height: 100%;
+    }
+    .gift-content img {
+      width: 50%;
+      max-height: 30%;
+      border-radius: 8px;
+      margin-bottom: 15px;
+      object-fit: contain;
+    }
+    .gift-content h1 {
+      font-size: 22px;
+      color: #4A148C;
+      margin: 10px 0 5px;
+    }
+    .gift-content h2, .gift-content h3 {
+      margin: 5px 0;
+      color: #333;
+    }
+    .gift-content p {
+      color: #333;
+      margin: 10px 0 0;
+      text-align: left;
+      word-wrap: break-word;
+      overflow-wrap: break-word;
+      line-height: 1.4;
+      white-space: pre-line;
+      max-width: 100%;
+      font-size: clamp(12px, 1.8vw, 17px);
+      /* REMOVE: flex: 1; and overflow: hidden; */
+    }
+    #scratchCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 12px;
+      z-index: 2;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="gift-box">
+    <div class="gift-content">
+      <img src="bday.avif" alt="CHILL_BRO">
+      <h1>Belated Happy Birthday Veere</h1>
+      <h2>Aise hi chamakte raho</h2>
+      <h3>panda jaise Phoolte raho</h3>
+
+
+
+
+
+    </div>
+    <canvas id="scratchCanvas" width="600" height="900"></canvas>
+  </div>
+  <script>
+    const canvas = document.getElementById("scratchCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.fillStyle = "#999";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    function scratch(x, y) {
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.beginPath();
+      ctx.arc(x, y, 25, 0, 2 * Math.PI);
+      ctx.fill();
+      ctx.globalCompositeOperation = "source-over";
+    }
+    function getPos(canvas, clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      return {
+        x: (clientX - rect.left) * scaleX,
+        y: (clientY - rect.top) * scaleY
+      };
+    }
+    let isDrawing = false;
+    canvas.addEventListener("mousedown", () => (isDrawing = true));
+    canvas.addEventListener("mouseup", () => (isDrawing = false));
+    canvas.addEventListener("mousemove", (e) => {
+      if (!isDrawing) return;
+      const pos = getPos(canvas, e.clientX, e.clientY);
+      scratch(pos.x, pos.y);
+    });
+    canvas.addEventListener("touchstart", (e) => {
+      isDrawing = true;
+      e.preventDefault();
+    });
+    canvas.addEventListener("touchend", () => (isDrawing = false));
+    canvas.addEventListener("touchmove", (e) => {
+      if (!isDrawing) return;
+      e.preventDefault();
+      for (let touch of e.touches) {
+        const pos = getPos(canvas, touch.clientX, touch.clientY);
+        scratch(pos.x, pos.y);
+      }
+    }, { passive: false });
+  </script>
+</body>
+</html>
